@@ -1,0 +1,69 @@
+name: Social Community Update
+# weekly community stats update posted to Slack and X;
+# each channel runs only when its secrets are configured:
+#   SLACK_WEBHOOK_URL (or COMMUNITY_WEBHOOK_URL fallback)
+#   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
+
+on:
+  schedule:
+    - cron: '0 12 * * 5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the message without posting'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build update message
+        id: msg
+        env:
+          COMMUNITY_URL: ${{ vars.COMMUNITY_URL || 'https://khulnasoft.community' }}
+        run: |
+          latest=$(ls -t metrics/*.json 2>/dev/null | head -1 || true)
+          if [ -n "$latest" ]; then
+            total=$(jq -r '.counts.total' "$latest")
+            closed=$(jq -r '.counts.closed' "$latest")
+            answered=$(jq -r '.counts.answered' "$latest")
+            msg="KhulnaSoft community update: $total discussions ($closed closed, $answered answered). Questions and ideas? Join us at $COMMUNITY_URL"
+          else
+            msg="KhulnaSoft community has moved to $COMMUNITY_URL — come say hi and share what you're building!"
+          fi
+          echo "text=$msg" >> "$GITHUB_OUTPUT"
+          echo "$msg"
+      - name: Post to Slack
+        if: ${{ inputs.dry_run != true }}
+        env:
+          WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL || secrets.COMMUNITY_WEBHOOK_URL }}
+          TEXT: ${{ steps.msg.outputs.text }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "no Slack webhook configured, skipping"
+            exit 0
+          fi
+          jq -n --arg text "$TEXT" '{text: $text}' | \
+            curl -fsS -X POST -H 'Content-Type: application/json' \
+              --data @- "$WEBHOOK_URL"
+      - name: Post to X
+        if: ${{ inputs.dry_run != true }}
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          TEXT: ${{ steps.msg.outputs.text }}
+        run: |
+          if [ -z "$X_API_KEY" ]; then
+            echo "no X credentials configured, skipping"
+            exit 0
+          fi
+          # X posts get a shorter variant without the URL to stay under 280 chars
+          short="KhulnaSoft community update: see khulnasoft.community for stats and discussions"
+          python3 tools/tweet "$short"
