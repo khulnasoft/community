@@ -57,8 +57,12 @@ primeagent-community/
   compose), `utilities/` (agent-doctor, agent-logs, agent-scaffold),
   `configuration/` (sdk-quickstart, api-config, llm-providers,
   multi-agent), validate workflow, issue templates.
-- **Next**: Phase 1 hardening — verify devcontainer boots, run samples
-  against a live PrimeAgent server, flesh out provider payload schemas.
+- **Phase 1 in progress** — all samples and utilities verified
+  end-to-end against `utilities/mock-primeagent` (mock of the real
+  OpenAPI surface). Still pending: devcontainer boot test and
+  verification against a live PrimeAgent server; `llm-providers`
+  payload schemas remain templates pending real flow `data` examples.
+- **Phase 2+**: see phases below.
 
 ## Phases
 
