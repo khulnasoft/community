@@ -11,9 +11,8 @@ notice board for the migration to [khulnasoft.community](https://khulnasoft.comm
   activity for 30+ days.
 - `.github/DISCUSSION_TEMPLATE/*.yml` — all templates redirect users to the new
   community site.
-- `ladder/` — team rosters (`members.yaml`, `teams/*.yaml`,
-  `emeritus_members.yaml`).
-- `tools/list-members` — syncs a GitHub org team into `ladder/members.yaml`.
+- `ladder/` — team rosters (`teams/*.yaml`, `emeritus_members.yaml`).
+- `tools/list-members` — lists members of a GitHub org team.
 
 **Direction:** keep GitHub Discussions as a notice board (matching the existing
 auto-close behavior and templates), and build community-ops automation on top

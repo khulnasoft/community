@@ -30,8 +30,8 @@ for tool in ${req_tools[@]}; do
     command -v "$tool" >/dev/null || fail "Cannot find '$tool' in path, exiting"
 done
 
-# member logins from members.yaml + teams/*.yaml, minus emeritus_members.yaml
-members=$(cat "$LADDER_DIR/members.yaml" "$LADDER_DIR"/teams/*.yaml 2>/dev/null \
+# member logins from teams/*.yaml, minus emeritus_members.yaml
+members=$(cat "$LADDER_DIR"/teams/*.yaml 2>/dev/null \
     | grep '^- ' | sed 's/^- //' | sort -u)
 emeritus=$(grep '^- ' "$LADDER_DIR/emeritus_members.yaml" 2>/dev/null | sed 's/^- //' || true)
 members=$(comm -23 <(echo "$members") <(echo "$emeritus"))

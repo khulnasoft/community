@@ -24,7 +24,7 @@ jobs:
         run: |
           set -e
           since=$(date -u -d '7 days ago' +%Y-%m-%d)
-          members=$(cat ladder/members.yaml ladder/teams/*.yaml \
+          members=$(cat ladder/teams/*.yaml \
             | grep '^- ' | sed 's/^- //' | sort -u | jq -R . | jq -s .)
 
           gh api graphql \

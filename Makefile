@@ -1,10 +1,7 @@
 # Copyright Authors of KhulnaSoft
 # SPDX-License-Identifier: Apache-2.0
 
-.PHONY: members metrics
-members:
-	./tools/list-members khulnasoft team > ladder/members.yaml
-
+.PHONY: metrics
 metrics:
 	@for f in metrics/*.json; do \
 		[ -e "$$f" ] || continue; \
