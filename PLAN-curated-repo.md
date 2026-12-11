@@ -57,11 +57,15 @@ primeagent-community/
   compose), `utilities/` (agent-doctor, agent-logs, agent-scaffold),
   `configuration/` (sdk-quickstart, api-config, llm-providers,
   multi-agent), validate workflow, issue templates.
-- **Phase 1 in progress** — all samples and utilities verified
-  end-to-end against `utilities/mock-primeagent` (mock of the real
-  OpenAPI surface). Still pending: devcontainer boot test and
-  verification against a live PrimeAgent server; `llm-providers`
-  payload schemas remain templates pending real flow `data` examples.
+- **Phase 1 mostly done** — all samples verified end-to-end against
+  `utilities/mock-primeagent` AND a live PrimeAgent backend
+  (`uvicorn primeagent.main:create_app` on :7860). Real-server findings
+  baked into the samples: Bearer login + `x-api-key` auto-provisioning
+  for AUTO_LOGIN deployments, flow run by UUID (names 404),
+  `LanguageModelComponent` payloads extracted from live
+  `/api/v1/flows/basic_examples/`. Run dispatch verified; a fully
+  successful LLM execution still needs a provider API key in `.env`.
+  Still pending: devcontainer boot test (needs Docker/Codespaces).
 - **Phase 2+**: see phases below.
 
 ## Phases
