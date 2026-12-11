@@ -17,6 +17,7 @@ GITHUB_API_VERSION="2022-11-28"
 DAYS="${1:-90}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LADDER_DIR="$SCRIPT_DIR/../ladder"
+TEAMS_DIR="$SCRIPT_DIR/../teams"
 CUTOFF_EPOCH=$(( $(date -u +%s) - DAYS * 86400 ))
 
 req_tools=("jq" "gh")
@@ -31,7 +32,7 @@ for tool in ${req_tools[@]}; do
 done
 
 # member logins from teams/*.yaml, minus emeritus_members.yaml
-members=$(cat "$LADDER_DIR"/teams/*.yaml 2>/dev/null \
+members=$(cat "$TEAMS_DIR"/*.yaml 2>/dev/null \
     | grep '^- ' | sed 's/^- //' | sort -u)
 emeritus=$(grep '^- ' "$LADDER_DIR/emeritus_members.yaml" 2>/dev/null | sed 's/^- //' || true)
 members=$(comm -23 <(echo "$members") <(echo "$emeritus"))

@@ -2,11 +2,11 @@
 # Copyright Authors of KhulnaSoft
 # SPDX-License-Identifier: Apache-2.0
 
-# Sync ladder/teams/<name>.yaml member lists into GitHub org teams.
+# Sync teams/<name>.yaml member lists into GitHub org teams.
 #
 # Usage:
 #   sync-ladder <org> <team> [--prune]   sync one team
-#   sync-ladder <org> --all [--prune]    sync every ladder/teams/*.yaml
+#   sync-ladder <org> --all [--prune]    sync every teams/*.yaml
 #
 # Team <name> maps to org team slug <name>. Requires a token with
 # admin:org scope (e.g. GH_TOKEN or `gh auth login --scopes admin:org`).
@@ -18,7 +18,7 @@ set -o pipefail
 
 GITHUB_API_VERSION="2022-11-28"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LADDER_TEAMS_DIR="$SCRIPT_DIR/../ladder/teams"
+TEAMS_DIR="$SCRIPT_DIR/../teams"
 
 req_tools=("jq" "gh")
 
@@ -134,12 +134,12 @@ main() {
 
     if [ "$target" = "--all" ]; then
         local f name
-        for f in "$LADDER_TEAMS_DIR"/*.yaml; do
+        for f in "$TEAMS_DIR"/*.yaml; do
             name=$(basename "$f" .yaml)
             sync_team "$org" "$name" "$f" "$prune"
         done
     else
-        sync_team "$org" "$target" "$LADDER_TEAMS_DIR/$target.yaml" "$prune"
+        sync_team "$org" "$target" "$TEAMS_DIR/$target.yaml" "$prune"
     fi
 }
 

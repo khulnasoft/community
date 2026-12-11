@@ -11,7 +11,8 @@ notice board for the migration to [khulnasoft.community](https://khulnasoft.comm
   activity for 30+ days.
 - `.github/DISCUSSION_TEMPLATE/*.yml` — all templates redirect users to the new
   community site.
-- `ladder/` — team rosters (`teams/*.yaml`, `emeritus_members.yaml`).
+- `teams/` — team rosters (`*.yaml`); `ladder/emeritus_members.yaml` —
+  emeritus list.
 - `tools/list-members` — lists members of a GitHub org team.
 
 **Direction:** keep GitHub Discussions as a notice board (matching the existing
@@ -68,7 +69,7 @@ New workflows under `.github/workflows/`:
 ## Phase 3 — Member & team management
 
 1. Extend `ladder/` into a community-roles system:
-   - `ladder/teams/moderators.yaml` (new) — dedicated moderator roster.
+   - `teams/moderators.yaml` (new) — dedicated moderator roster.
    - `tools/sync-ladder` — bidirectional sync: `list-members` pulls org teams;
      the new script pushes ladder-defined roles to org team membership for
      triage/automation bots.
