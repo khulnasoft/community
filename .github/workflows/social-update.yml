@@ -2,6 +2,7 @@ name: Social Community Update
 # weekly community stats update posted to Slack and X;
 # each channel runs only when its secrets are configured:
 #   SLACK_WEBHOOK_URL (or COMMUNITY_WEBHOOK_URL fallback)
+#   DISCORD_WEBHOOK_URL
 #   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
 
 on:
@@ -49,6 +50,19 @@ jobs:
             exit 0
           fi
           jq -n --arg text "$TEXT" '{text: $text}' | \
+            curl -fsS -X POST -H 'Content-Type: application/json' \
+              --data @- "$WEBHOOK_URL"
+      - name: Post to Discord
+        if: ${{ inputs.dry_run != true }}
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TEXT: ${{ steps.msg.outputs.text }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "no Discord webhook configured, skipping"
+            exit 0
+          fi
+          jq -n --arg text "$TEXT" '{content: $text}' | \
             curl -fsS -X POST -H 'Content-Type: application/json' \
               --data @- "$WEBHOOK_URL"
       - name: Post to X
