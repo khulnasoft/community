@@ -56,7 +56,8 @@ primeagent-community/
   initial scaffold pushed: `devenv/` (devcontainer, Dockerfile,
   compose), `utilities/` (agent-doctor, agent-logs, agent-scaffold),
   `configuration/` (sdk-quickstart, api-config, llm-providers,
-  multi-agent), validate workflow, issue templates.
+  multi-agent, vector-stores, deployment), validate workflow,
+  issue templates.
 - **Phase 1 mostly done** — all samples verified end-to-end against
   `utilities/mock-primeagent` AND a live PrimeAgent backend
   (`uvicorn primeagent.main:create_app` on :7860). Real-server findings
@@ -65,7 +66,9 @@ primeagent-community/
   `LanguageModelComponent` payloads extracted from live
   `/api/v1/flows/basic_examples/`. Run dispatch verified; a fully
   successful LLM execution still needs a provider API key in `.env`.
-  Still pending: devcontainer boot test (needs Docker/Codespaces).
+  `vector-stores/astradb-rag` verified live (clones "Vector Store
+  RAG", patches both AstraDB nodes). Still pending: devcontainer boot
+  test (needs Docker/Codespaces).
 - **Phase 2+**: see phases below.
 
 ## Phases
